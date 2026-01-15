@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabacc League Datapad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background-color: #050505;
+        color: #e0e7ff;
+        font-family: 'Share Tech Mono', monospace;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, .heading-font {
+        font-family: 'Orbitron', sans-serif;
+      }
+      .neon-border {
+        box-shadow: 0 0 10px rgba(245, 158, 11, 0.2), inset 0 0 10px rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.5);
+      }
+      .neon-text {
+        text-shadow: 0 0 5px rgba(245, 158, 11, 0.8);
+      }
+      .holo-panel {
+        background: rgba(16, 20, 30, 0.95);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+        backdrop-filter: blur(4px);
+      }
+      .btn-scan {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-scan::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        animation: scan 2s infinite;
+      }
+      @keyframes scan {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569; 
+      }
+
+      /* Fix for potential white flashes during load */
+      #root:empty {
+        background: #050505;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@0.462.0",
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "peerjs": "https://esm.sh/peerjs@1.5.4?bundle-deps",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- Use relative path to support GitHub Pages sub-directories -->
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
